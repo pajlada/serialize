@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Dev: Check for target existance in CMake config file. (#71)
+
 ## v0.3.0
 
 - Breaking: Bump minimum required C++ standard from C++17 to C++20. (#55)
