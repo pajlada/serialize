@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Dev: Check for target existance in CMake config file. (#71)
+- Dev: Use `npx prettier` for formatting checks. (#72)
 
 ## v0.3.0
 
