@@ -90,10 +90,10 @@ jobs:
     runs-on: ubuntu-latest
 
     container:
-      image: gentoo/stage3@sha256:fd13f4ff35f730d90c49ce8f083f8cb1543f1a2701f6c64ca907968e102f6dcf
+      image: gentoo/stage3:latest
 
     steps:
-      # todo: do i need submodules here, yes right? doe shtis work on gentoo or do i need to run git manually
+      # todo: do i need submodules here, yes right? does this work on gentoo or do i need to run git manually
       - uses: actions/checkout@v7.0.1
 
       - name: Install deps
@@ -136,7 +136,7 @@ jobs:
     runs-on: ubuntu-latest
 
     container:
-      image: gentoo/stage3@sha256:fd13f4ff35f730d90c49ce8f083f8cb1543f1a2701f6c64ca907968e102f6dcf
+      image: gentoo/stage3:latest
 
     steps:
       - name: Install deps
