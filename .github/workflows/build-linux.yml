@@ -98,8 +98,10 @@ jobs:
 
       - name: Install deps
         run: |
+          echo "en_US" > /etc/locale.gen
           emerge-webrsync
           emerge \
+            --getbinpkg \
             app-text/tree \
             dev-build/cmake \
             dev-libs/rapidjson \
@@ -107,7 +109,8 @@ jobs:
 
       - name: Build
         run: |
-          cmake --preset debug \
+          cmake \
+            -DPAJLADA_SERIALIZE_BUILD_TESTS=On \
             -S . \
             -B build
 
@@ -138,12 +141,13 @@ jobs:
     steps:
       - name: Install deps
         run: |
+          echo "en_US" > /etc/locale.gen
           emerge-webrsync
           emerge \
+            --getbinpkg \
             app-text/tree \
             dev-vcs/git \
-            dev-build/cmake \
-            dev-cpp/gtest
+            dev-build/cmake
 
       - uses: actions/checkout@v7.0.1
         with:
@@ -151,7 +155,8 @@ jobs:
 
       - name: Build
         run: |
-          cmake --preset debug \
+          cmake \
+            -DPAJLADA_SERIALIZE_BUILD_TESTS=On \
             -S . \
             -B build
 
