@@ -124,7 +124,7 @@ jobs:
 
       - name: Install
         run: |
-          ctest --install build \
+          cmake --install build \
             --prefix /tmp/serialize-install
 
           tree /tmp/serialize-install
