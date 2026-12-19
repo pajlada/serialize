@@ -85,7 +85,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           verbose: true
 
-  gentoo:
+  gentoo-systemdeps:
     name: Build on Gentoo
     runs-on: ubuntu-latest
 
@@ -103,6 +103,49 @@ jobs:
             app-text/tree \
             dev-build/cmake \
             dev-libs/rapidjson \
+            dev-cpp/gtest
+
+      - name: Build
+        run: |
+          cmake --preset debug \
+            -S . \
+            -B build
+
+          cmake --build build \
+            --config Debug \
+            --parallel
+
+      - name: Test
+        run: |
+          ctest --test-dir build \
+            --output-on-failure \
+            --verbose
+
+      - name: Install
+        run: |
+          cmake --install build \
+            --prefix /tmp/serialize-install
+
+          tree /tmp/serialize-install
+
+  gentoo-submodules:
+    name: Build on Gentoo with submodules
+    runs-on: ubuntu-latest
+
+    container:
+      image: gentoo/stage3@sha256:fd13f4ff35f730d90c49ce8f083f8cb1543f1a2701f6c64ca907968e102f6dcf
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          submodules: true
+
+      - name: Install deps
+        run: |
+          emerge-webrsync
+          emerge \
+            app-text/tree \
+            dev-build/cmake \
             dev-cpp/gtest
 
       - name: Build
