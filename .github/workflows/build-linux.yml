@@ -136,8 +136,6 @@ jobs:
       image: gentoo/stage3@sha256:fd13f4ff35f730d90c49ce8f083f8cb1543f1a2701f6c64ca907968e102f6dcf
 
     steps:
-      - uses: actions/checkout@v7.0.1
-
       - name: Install deps
         run: |
           emerge-webrsync
@@ -147,9 +145,9 @@ jobs:
             dev-build/cmake \
             dev-cpp/gtest
 
-      - name: Get submodules
-        run: |
-          git submodule update --init
+      - uses: actions/checkout@v7.0.1
+        with:
+          submodules: true
 
       - name: Build
         run: |
