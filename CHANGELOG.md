@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.3.1
+
 - Dev: Check for target existance in CMake config file. (#71)
 - Dev: Use `npx prettier` for formatting checks. (#72)
 - Dev: Fixed a test compile error due to missing includes. (#75)
