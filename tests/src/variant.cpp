@@ -1,4 +1,6 @@
 #include <gtest/gtest.h>
+#include <rapidjson/prettywriter.h>
+#include <rapidjson/stringbuffer.h>
 
 #include <pajlada/serialize.hpp>
 
