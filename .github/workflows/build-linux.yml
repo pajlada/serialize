@@ -84,3 +84,95 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           verbose: true
+
+  gentoo-systemdeps:
+    name: Build on Gentoo
+    runs-on: ubuntu-latest
+
+    container:
+      image: gentoo/stage3@sha256:fd13f4ff35f730d90c49ce8f083f8cb1543f1a2701f6c64ca907968e102f6dcf
+
+    steps:
+      # todo: do i need submodules here, yes right? doe shtis work on gentoo or do i need to run git manually
+      - uses: actions/checkout@v7.0.1
+
+      - name: Install deps
+        run: |
+          echo "en_US" > /etc/locale.gen
+          emerge-webrsync
+          emerge \
+            --getbinpkg \
+            app-text/tree \
+            dev-build/cmake \
+            dev-libs/rapidjson \
+            dev-cpp/gtest
+
+      - name: Build
+        run: |
+          cmake \
+            -DPAJLADA_SERIALIZE_BUILD_TESTS=On \
+            -S . \
+            -B build
+
+          cmake --build build \
+            --config Debug \
+            --parallel
+
+      - name: Test
+        run: |
+          ctest --test-dir build \
+            --output-on-failure \
+            --verbose
+
+      - name: Install
+        run: |
+          cmake --install build \
+            --prefix /tmp/serialize-install
+
+          tree /tmp/serialize-install
+
+  gentoo-submodules:
+    name: Build on Gentoo with submodules
+    runs-on: ubuntu-latest
+
+    container:
+      image: gentoo/stage3@sha256:fd13f4ff35f730d90c49ce8f083f8cb1543f1a2701f6c64ca907968e102f6dcf
+
+    steps:
+      - name: Install deps
+        run: |
+          echo "en_US" > /etc/locale.gen
+          emerge-webrsync
+          emerge \
+            --getbinpkg \
+            app-text/tree \
+            dev-vcs/git \
+            dev-build/cmake
+
+      - uses: actions/checkout@v7.0.1
+        with:
+          submodules: true
+
+      - name: Build
+        run: |
+          cmake \
+            -DPAJLADA_SERIALIZE_BUILD_TESTS=On \
+            -S . \
+            -B build
+
+          cmake --build build \
+            --config Debug \
+            --parallel
+
+      - name: Test
+        run: |
+          ctest --test-dir build \
+            --output-on-failure \
+            --verbose
+
+      - name: Install
+        run: |
+          cmake --install build \
+            --prefix /tmp/serialize-install
+
+          tree /tmp/serialize-install
