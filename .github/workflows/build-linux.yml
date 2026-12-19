@@ -100,6 +100,7 @@ jobs:
         run: |
           emerge-webrsync
           emerge \
+            --getbinpkg \
             app-text/tree \
             dev-build/cmake \
             dev-libs/rapidjson \
