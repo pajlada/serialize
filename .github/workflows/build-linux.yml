@@ -137,16 +137,19 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7.0.1
-        with:
-          submodules: true
 
       - name: Install deps
         run: |
           emerge-webrsync
           emerge \
             app-text/tree \
+            dev-vcs/git \
             dev-build/cmake \
             dev-cpp/gtest
+
+      - name: Get submodules
+        run: |
+          git submodule update --init
 
       - name: Build
         run: |
